@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 17th Birthday Laiba! 💖</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f1a2a, #1a2b3c, #2c3e50);
+            color: #f8f9fa;
+            min-height: 100vh;
+            position: relative;
+            padding: 10px;
+        }
+
+        /* Night Sky Background */
+        .night-sky {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+
+        .star.small {
+            width: 2px;
+            height: 2px;
+        }
+
+        .star.medium {
+            width: 3px;
+            height: 3px;
+        }
+
+        .star.large {
+            width: 4px;
+            height: 4px;
+        }
+
+        .moon {
+            position: absolute;
+            top: 5%;
+            right: 5%;
+            width: 60px;
+            height: 60px;
+            background: #f5f5f5;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            animation: moonGlow 8s infinite alternate;
+        }
+
+        .moon::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 12px;
+            height: 12px;
+            background: #e0e0e0;
+            border-radius: 50%;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Login Page */
+        .login-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: loginFloat 6s ease-in-out infinite;
+        }
+
+        .login-title {
+            color: #ff6b8b;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(255, 107, 139, 0.8);
+        }
+
+        .login-subtitle {
+            color: #fff9c4;
+            margin-bottom: 35px;
+            font-size: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 12px;
+            color: #fff9c4;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 18px 20px;
+            border: 3px solid #6a5af9;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            -webkit-appearance: none;
+            min-height: 60px;
+        }
+
+        .form-input:focus {
+            border-color: #ff6b8b;
+            box-shadow: 0 0 20px rgba(255, 107, 139, 0.5);
+            outline: none;
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .login-btn {
+            padding: 20px;
+            background: linear-gradient(45deg, #ff6b8b, #6a5af9);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.6s;
+        }
+
+        .login-btn:active {
+            transform: translateY(3px) scale(0.98);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-btn:active::before {
+            left: 100%;
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            margin-top: 15px;
+            font-size: 1rem;
+            min-height: 24px;
+            animation: shake 0.5s ease-in-out;
+            font-weight: 500;
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            animation: fadeIn 0.8s ease-out;
+            width: 100%;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Welcome Page */
+        .welcome-page {
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        .birthday-title {
+            font-size: 2.5rem;
+            color: #ff6b8b;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 107, 139, 0.8);
+            animation: titleGlow 3s infinite alternate;
+            line-height: 1.2;
+        }
+
+        .birthday-subtitle {
+            font-size: 1.5rem;
+            color: #fff9c4;
+            margin-bottom: 25px;
+            animation: subtitleFloat 4s ease-in-out infinite;
+            line-height: 1.3;
+        }
+
+        .birthday-date {
+            font-size: 1.2rem;
+            color: #343a40;
+            background-color: #ffd166;
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 30px;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite, colorShift 5s infinite alternate;
+            box-shadow: 0 0 20px rgba(255, 209, 102, 0.6);
+            font-weight: bold;
+        }
+
+        /* Memory Counter */
+        .memory-counter {
+            text-align: center;
+            margin: 30px 0;
+            font-size: 1.2rem;
+            color: #fff9c4;
+            animation: counterPulse 5s infinite;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+            padding: 0 15px;
+        }
+
+        /* Cake Section */
+        .cake-container {
+            display: flex;
+            justify-content: center;
+            margin: 35px 0;
+            perspective: 1000px;
+        }
+
+        .cake {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            animation: cakeFloat 8s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px rgba(255, 209, 102, 0.6));
+        }
+
+        .plate {
+            width: 240px;
+            height: 20px;
+            background: rgba(224, 224, 224, 0.8);
+            border-radius: 50%;
+            position: absolute;
+            bottom: 0;
+            left: -20px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+
+        .layer {
+            position: absolute;
+            border-radius: 50%;
+        }
+
+        .layer-bottom {
+            width: 200px;
+            height: 80px;
+            background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+            bottom: 20px;
+            left: 0;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .layer-middle {
+            width: 160px;
+            height: 60px;
+            background: linear-gradient(to bottom, #a1c4fd, #c2e9fb);
+            bottom: 100px;
+            left: 20px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .layer-top {
+            width: 120px;
+            height: 50px;
+            background: linear-gradient(to bottom, #ffecd2, #fcb69f);
+            bottom: 160px;
+            left: 40px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .candle {
+            width: 10px;
+            height: 40px;
+            background: #ff9a9e;
+            position: absolute;
+            bottom: 210px;
+            left: 95px;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .flame {
+            width: 15px;
+            height: 30px;
+            background: #ffd166;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            bottom: 250px;
+            left: 92.5px;
+            animation: flicker 0.5s infinite alternate, flameGlow 2s infinite alternate;
+            box-shadow: 0 0 10px #ff9a9e, 0 0 20px #ff9a9e, 0 0 30px #ffd166;
+        }
+
+        /* Image Cards Section */
+        .image-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin: 35px 0;
+            align-items: center;
+        }
+
+        .image-card {
+            width: 100%;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: cardFloat 8s ease-in-out infinite;
+        }
+
+        .image-card:nth-child(2) {
+            animation-delay: 2s;
+        }
+
+        .image-card:active {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 107, 139, 0.4);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #ff6b8b, #6a5af9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            font-weight: bold;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-title {
+            color: #ff2e63;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            text-shadow: 0 0 8px rgba(255, 46, 99, 0.6);
+        }
+
+        .card-text {
+            font-style: italic;
+            line-height: 1.6;
+            color: #fff9c4;
+            font-size: 1.1rem;
+        }
+
+        /* Love Notes Section */
+        .love-notes {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin: 35px 0;
+            perspective: 1000px;
+            align-items: center;
+        }
+
+        .note {
+            width: 100%;
+            max-width: 350px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            transform: rotate(-1deg);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: noteFloat 6s ease-in-out infinite;
+        }
+
+        .note:nth-child(even) {
+            transform: rotate(1deg);
+            animation-delay: 1s;
+        }
+
+        .note:active {
+            transform: rotate(0) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 107, 139, 0.4);
+        }
+
+        .note::before {
+            content: "";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25px;
+            height: 25px;
+            background: #ffd166;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(255, 209, 102, 0.8);
+        }
+
+        .note h3 {
+            color: #ff2e63;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            text-shadow: 0 0 8px rgba(255, 46, 99, 0.6);
+        }
+
+        .note p {
+            font-style: italic;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            color: #fff9c4;
+        }
+
+        /* Start Button */
+        .start-btn {
+            display: block;
+            width: 90%;
+            max-width: 320px;
+            margin: 35px auto;
+            padding: 20px 35px;
+            background: linear-gradient(45deg, #ff6b8b, #6a5af9);
+            color: white;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 107, 139, 0.6);
+            animation: pulse 2s infinite, buttonGlow 3s infinite alternate;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.6s;
+        }
+
+        .start-btn:active {
+            transform: translateY(3px) scale(0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 107, 139, 0.5);
+        }
+
+        .start-btn:active::before {
+            left: 100%;
+        }
+
+        /* Q&A Page */
+        .qa-page {
+            padding: 20px 15px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #ff6b8b;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            animation: titleGlow 3s infinite alternate;
+            text-shadow: 0 0 15px rgba(255, 107, 139, 0.8);
+            line-height: 1.3;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.5s ease-out;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .question:active {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 107, 139, 0.4);
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #fff9c4;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            padding: 18px 25px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 3px solid #ff6b8b;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            color: #ffffff;
+            font-size: 1.2rem;
+            text-align: center;
+            -webkit-user-select: none;
+            user-select: none;
+            font-weight: 500;
+            min-height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.6s;
+        }
+
+        .option:active {
+            background-color: #ff6b8b;
+            color: white;
+            transform: translateY(2px) scale(0.98);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .option:active::before {
+            left: 100%;
+        }
+
+        .option.selected {
+            background-color: #ff6b8b;
+            color: white;
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3), 0 0 15px rgba(255, 107, 139, 0.6);
+        }
+
+        .text-answer {
+            width: 100%;
+            padding: 20px;
+            border: 3px solid #6a5af9;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            resize: vertical;
+            min-height: 140px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            -webkit-appearance: none;
+        }
+
+        .text-answer:focus {
+            border-color: #ff6b8b;
+            box-shadow: 0 0 20px rgba(255,107,139,0.4);
+            transform: scale(1.01);
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Message Section */
+        .message-section {
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            animation: messageFloat 8s ease-in-out infinite;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .message-title {
+            text-align: center;
+            color: #ff2e63;
+            margin-bottom: 25px;
+            font-size: 1.7rem;
+            text-shadow: 0 0 10px rgba(255, 46, 99, 0.6);
+            line-height: 1.3;
+        }
+
+        .message-box {
+            width: 100%;
+            padding: 20px;
+            border: 3px dashed #ffd166;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            resize: vertical;
+            min-height: 150px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+        }
+
+        .message-box:focus {
+            border-style: solid;
+            box-shadow: 0 0 20px rgba(255,209,102,0.4);
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Answers Section */
+        .answers-section {
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            animation: answersFloat 10s ease-in-out infinite;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .answers-box {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 25px;
+            min-height: 200px;
+            border: 3px dashed #ffd166;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .answers-box:active {
+            border-style: solid;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .save-btn {
+            display: block;
+            width: 90%;
+            max-width: 300px;
+            margin: 25px auto;
+            padding: 20px 35px;
+            background-color: #06d6a0;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: savePulse 3s infinite;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+            font-weight: bold;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .save-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.6s;
+        }
+
+        .save-btn:active {
+            background-color: #05b387;
+            transform: translateY(3px) scale(0.98);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .save-btn:active::before {
+            left: 100%;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 35px;
+            padding: 0 15px;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            padding: 18px 30px;
+            background-color: #6a5af9;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-width: 150px;
+            text-align: center;
+            flex: 1;
+            min-height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.6s;
+        }
+
+        .nav-btn:active {
+            background-color: #5a4fd8;
+            transform: translateY(3px) scale(0.98);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn:active::before {
+            left: 100%;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 15px rgba(255, 107, 139, 0.8); }
+            100% { text-shadow: 0 0 25px rgba(255, 107, 139, 1), 0 0 40px rgba(255, 107, 139, 0.6); }
+        }
+
+        @keyframes subtitleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes colorShift {
+            0% { background-color: #ffd166; }
+            50% { background-color: #b388ff; }
+            100% { background-color: #ff80ab; }
+        }
+
+        @keyframes noteFloat {
+            0%, 100% { transform: rotate(-1deg) translateY(0); }
+            50% { transform: rotate(-1deg) translateY(-10px); }
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes loginFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes buttonGlow {
+            0% { box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 107, 139, 0.6); }
+            100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 35px rgba(255, 107, 139, 0.8); }
+        }
+
+        @keyframes cakeFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(2deg); }
+            75% { transform: translateY(-5px) rotate(-2deg); }
+        }
+
+        @keyframes flameGlow {
+            0% { box-shadow: 0 0 15px #ff9a9e, 0 0 30px #ff9a9e, 0 0 45px #ffd166; }
+            100% { box-shadow: 0 0 20px #ff9a9e, 0 0 40px #ff9a9e, 0 0 60px #ffd166, 0 0 80px #ff9a9e; }
+        }
+
+        @keyframes messageFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes answersFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes savePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes moonGlow {
+            0% { box-shadow: 0 0 25px rgba(255, 255, 255, 0.6); }
+            100% { box-shadow: 0 0 50px rgba(255, 255, 255, 0.8); }
+        }
+
+        @keyframes counterPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.04); opacity: 1; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+            20%, 40%, 60%, 80% { transform: translateX(8px); }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background-color: #ff6b8b;
+            top: -15px;
+            animation: confetti-fall 5s linear forwards;
+            z-index: 1000;
+        }
+
+        /* Hearts */
+        .heart {
+            position: fixed;
+            font-size: 28px;
+            color: #ff2e63;
+            animation: float 6s ease-in-out infinite;
+            z-index: 1000;
+            text-shadow: 0 0 15px rgba(255, 46, 99, 0.8);
+            pointer-events: none;
+        }
+
+        /* Balloons */
+        .balloon {
+            position: fixed;
+            width: 50px;
+            height: 65px;
+            background: #ff6b8b;
+            border-radius: 50%;
+            bottom: -70px;
+            animation: balloonFloat 15s ease-in infinite;
+            z-index: 1000;
+            box-shadow: 0 0 15px rgba(255, 107, 139, 0.6);
+            pointer-events: none;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            width: 3px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.6);
+            top: 65px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: inherit;
+            border-radius: 50%;
+            top: 75px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        @keyframes balloonFloat {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(15deg); }
+        }
+
+        /* Shooting Stars */
+        .shooting-star {
+            position: fixed;
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, white);
+            z-index: 1000;
+            animation: shootingStar 3s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes shootingStar {
+            0% { transform: translateX(0) translateY(0) rotate(45deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateX(100vw) translateY(100vh) rotate(45deg); opacity: 0; }
+        }
+
+        /* Swipe Indicator */
+        .swipe-indicator {
+            text-align: center;
+            margin: 20px 0;
+            color: #fff9c4;
+            font-size: 1rem;
+            opacity: 0.7;
+            animation: fadeInOut 2s infinite;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* Mobile-specific improvements */
+        @media (max-width: 480px) {
+            .login-box {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+            
+            .birthday-title {
+                font-size: 2.2rem;
+            }
+            
+            .birthday-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .start-btn, .save-btn, .nav-btn {
+                font-size: 1.2rem;
+                padding: 18px 25px;
+            }
+            
+            .option {
+                padding: 16px 20px;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Prevent text selection on interactive elements */
+        .login-btn, .start-btn, .save-btn, .nav-btn, .option, .note, .image-card {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Improve touch scrolling */
+        .welcome-page, .qa-page {
+            -webkit-overflow-scrolling: touch;
+        }
+    </style>
+</head>
+<body>
+    <!-- Night Sky Background -->
+    <div class="night-sky" id="nightSky">
+        <div class="moon"></div>
+    </div>
+
+    <div class="container">
+        <!-- Login Page -->
+        <div class="page login-page active" id="loginPage">
+            <div class="login-box">
+                <h1 class="login-title">Happy Birthday Laiba! 💖</h1>
+                <p class="login-subtitle">Enter your special access code to unlock your birthday surprise!</p>
+                
+                <form class="login-form" id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label" for="username">Your Beautiful Name</label>
+                        <input type="text" id="username" class="form-input" placeholder="Type your name here" required value="Laiba Unzil">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="password">Secret Code</label>
+                        <input type="password" id="password" class="form-input" placeholder="Enter the magic code" required value="imbatman">
+                    </div>
+                    
+                    <button type="submit" class="login-btn">
+                        <i class="fas fa-heart"></i> Enter My Birthday Gift
+                    </button>
+                    
+                    <div class="error-message" id="loginError"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Welcome Page -->
+        <div class="page welcome-page" id="welcomePage">
+            <header>
+                <h1 class="birthday-title">Happy Birthday Laiba Unzil! 💖</h1>
+                <h2 class="birthday-subtitle">Celebrating Your Amazing 17th Birthday</h2>
+                <div class="birthday-date">November 28th 🎂</div>
+            </header>
+
+            <div class="memory-counter">
+                <p>This memory will last <span id="memoryCount">forever</span> in our hearts</p>
+            </div>
+
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="plate"></div>
+                    <div class="layer layer-bottom"></div>
+                    <div class="layer layer-middle"></div>
+                    <div class="layer layer-top"></div>
+                    <div class="candle"></div>
+                    <div class="flame"></div>
+                </div>
+            </div>
+
+            <!-- Image Cards Section -->
+            <div class="image-cards">
+                <div class="image-card">
+                    <div class="card-image">
+                        <!-- Replace with your image -->
+                        <img src="Assets/lai.jpg" alt="Special Memory" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">My Precious Laiba 💕</h3>
+                        <p class="card-text">Every moment with you feels like magic. Your smile lights up my world in ways words can't describe.</p>
+                    </div>
+                </div>
+                
+                <div class="image-card">
+                    <div class="card-image">
+                        <!-- Replace with your image -->
+                        <img src="Assets/Unzil.jpg" alt="Special Memory" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Your Best Moment in Life 🌟</h3>
+                        <p class="card-text">You're the most amazing person I know. I'm incredibly grateful for every second we share together.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="love-notes">
+                <div class="note">
+                    <h3>You Brighten My Life ✨</h3>
+                    <p>Every day with you feels like a celebration. Your presence makes everything better and brighter.</p>
+                </div>
+                <div class="note">
+                    <h3>My Precious Gem 💎</h3>
+                    <p>You're more valuable than any treasure in this world. I cherish every moment we spend together.</p>
+                </div>
+                <div class="note">
+                    <h3>The Best Part of Me 🌈</h3>
+                    <p>You've become the most important part of who I am. My world wouldn't be complete without you.</p>
+                </div>
+                <div class="note">
+                    <h3>My Forever Sunshine ☀️</h3>
+                    <p>Even on the cloudiest days, your love brings warmth and happiness to my heart endlessly.</p>
+                </div>
+            </div>
+
+            <div class="swipe-indicator">
+                <p>↓ Keep scrolling for more surprises ↓</p>
+            </div>
+
+            <button class="start-btn" id="startBtn">
+                <i class="fas fa-heart"></i> Start Our Special Q&A <i class="fas fa-heart"></i>
+            </button>
+        </div>
+
+        <!-- Q&A Page -->
+        <div class="page qa-page" id="qaPage">
+            <h2 class="section-title">Fun Questions Just For You! 💫</h2>
+            
+            <div class="question" id="q1">
+                <p class="question-text">1. kiya apka thooth paste ma namak ha??</p>
+                <div class="options">
+                    <div class="option" data-value="Yes">A) Yes</div>
+                    <div class="option" data-value="Option A">B) Option A</div>
+                    <div class="option" data-value="Both A & B">C) Both A & B</div>
+                </div>
+            </div>
+            
+            <div class="question" id="q2">
+                <p class="question-text">2. Are you happy with me?</p>
+                <div class="options">
+                    <div class="option" data-value="YUPIEE">A) YUPIEE</div>
+                    <div class="option" data-value="DIl or Jawn sa">B) DIl or Jawn sa</div>
+                    <div class="option" data-value="Both A & B">C) Both A & B</div>
+                </div>
+            </div>
+            
+            <div class="question" id="q3">
+                <p class="question-text">3. If you had to describe our relationship in a movie title, what would it be?</p>
+                <textarea class="text-answer" placeholder="Type your creative answer here... 🎬"></textarea>
+            </div>
+            
+            <div class="question" id="q4">
+                <p class="question-text">4. What's one thing you do that drives me completely nuts (but you secretly love)?</p>
+                <textarea class="text-answer" placeholder="Share your little secret... 🤫"></textarea>
+            </div>
+            
+            <div class="question" id="q5">
+                <p class="question-text">5. Do you have deficiency of any vitamin?</p>
+                <textarea class="text-answer" placeholder="Tell me about it... 💊"></textarea>
+            </div>
+            
+            <div class="question" id="q6">
+                <p class="question-text">6. If you could replace my hands with anything for a day, what would it be?</p>
+                <textarea class="text-answer" placeholder="Use your imagination... 🦾"></textarea>
+            </div>
+            
+            <div class="question" id="q7">
+                <p class="question-text">7. What's the thing you really wanna do but you can't do it yet?</p>
+                <textarea class="text-answer" placeholder="What's your biggest dream? ✨"></textarea>
+            </div>
+            
+            <div class="question" id="q8">
+                <p class="question-text">8. Would you like to wore up my dress shirt?</p>
+                <textarea class="text-answer" placeholder="Be honest... 👔"></textarea>
+            </div>
+            
+            <div class="question" id="q9">
+                <p class="question-text">9. What's thing you really love to eat and wear?</p>
+                <textarea class="text-answer" placeholder="Your absolute favorites... 🍕👗"></textarea>
+            </div>
+            
+            <div class="message-section">
+                <h3 class="message-title">Leave a Special Message for Your Batman Kitty 🦇😺</h3>
+                <textarea class="message-box" id="batmanMessage" placeholder="Write your heartfelt message here... 💌"></textarea>
+            </div>
+            
+            <section class="answers-section">
+                <h2 class="section-title">Your Beautiful Answers 📝</h2>
+                <div class="answers-box" id="answersBox">
+                    <p style="text-align:center; opacity:0.8; font-size:1.1rem;">Your answers will magically appear here after you save them 💫</p>
+                </div>
+                <button class="save-btn" id="saveBtn">
+                    <i class="fas fa-lock"></i> Save Answers Forever
+                </button>
+            </section>
+            
+            <div class="nav-buttons">
+                <button class="nav-btn" id="backBtn">
+                    <i class="fas fa-home"></i> Back to Welcome
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Login credentials
+        const VALID_USERNAME = "Laiba Unzil";
+        const VALID_PASSWORD = "imbatman";
+
+        // Create night sky with stars
+        function createNightSky() {
+            const nightSky = document.getElementById('nightSky');
+            const starCount = 120;
+            
+            for (let i = 0; i < starCount; i++) {
+                setTimeout(() => {
+                    const star = document.createElement('div');
+                    star.className = 'star';
+                    
+                    const sizes = ['small', 'medium', 'large'];
+                    star.classList.add(sizes[Math.floor(Math.random() * sizes.length)]);
+                    
+                    star.style.left = Math.random() * 100 + 'vw';
+                    star.style.top = Math.random() * 100 + 'vh';
+                    star.style.animationDelay = Math.random() * 5 + 's';
+                    
+                    nightSky.appendChild(star);
+                }, i * 50);
+            }
+        }
+
+        // Create shooting stars
+        function createShootingStars() {
+            setInterval(() => {
+                const shootingStar = document.createElement('div');
+                shootingStar.className = 'shooting-star';
+                shootingStar.style.left = Math.random() * 50 + 'vw';
+                shootingStar.style.top = Math.random() * 50 + 'vh';
+                document.body.appendChild(shootingStar);
+                
+                setTimeout(() => {
+                    shootingStar.remove();
+                }, 3000);
+            }, 8000);
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#ff6b8b', '#6a5af9', '#ffd166', '#06d6a0', '#b388ff', '#ff80ab', '#82b1ff'];
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = Math.random() * 12 + 8 + 'px';
+                    confetti.style.height = Math.random() * 12 + 8 + 'px';
+                    confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }, i * 30);
+            }
+        }
+
+        // Create floating hearts
+        function createHearts() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = Math.random() * 25 + 20 + 'px';
+                    heart.style.animationDuration = Math.random() * 4 + 3 + 's';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 7000);
+                }, i * 500);
+            }
+        }
+
+        // Create floating balloons
+        function createBalloons() {
+            const colors = ['#ff6b8b', '#6a5af9', '#ffd166', '#06d6a0', '#b388ff'];
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const balloon = document.createElement('div');
+                    balloon.className = 'balloon';
+                    balloon.style.left = Math.random() * 100 + 'vw';
+                    balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    balloon.style.animationDuration = Math.random() * 12 + 10 + 's';
+                    document.body.appendChild(balloon);
+                    
+                    setTimeout(() => {
+                        balloon.remove();
+                    }, 25000);
+                }, i * 800);
+            }
+        }
+
+        // Login functionality
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const errorElement = document.getElementById('loginError');
+            
+            if (username.toLowerCase() === VALID_USERNAME.toLowerCase() && password === VALID_PASSWORD) {
+                errorElement.textContent = '';
+                document.getElementById('loginPage').classList.remove('active');
+                document.getElementById('welcomePage').classList.add('active');
+                createConfetti();
+                createHearts();
+                createBalloons();
+                loadSavedAnswers();
+            } else {
+                errorElement.textContent = 'Oops! Please check your name and secret code.';
+                createHearts();
+            }
+        });
+
+        // Page navigation
+        document.getElementById('startBtn').addEventListener('click', function() {
+            document.getElementById('welcomePage').classList.remove('active');
+            document.getElementById('qaPage').classList.add('active');
+            createConfetti();
+            createHearts();
+            createBalloons();
+            window.scrollTo(0, 0);
+        });
+
+        document.getElementById('backBtn').addEventListener('click', function() {
+            document.getElementById('qaPage').classList.remove('active');
+            document.getElementById('welcomePage').classList.add('active');
+            createHearts();
+            createBalloons();
+            window.scrollTo(0, 0);
+        });
+
+        // Initialize everything
+        window.addEventListener('load', function() {
+            createNightSky();
+            createShootingStars();
+            
+            const savedAnswers = localStorage.getItem('laibaBirthdayAnswers');
+            if (savedAnswers) {
+                document.getElementById('loginPage').classList.remove('active');
+                document.getElementById('welcomePage').classList.add('active');
+                loadSavedAnswers();
+                createConfetti();
+                createHearts();
+                createBalloons();
+            }
+            
+            // Memory counter animation
+            const memoryCount = document.getElementById('memoryCount');
+            const words = ['forever', 'eternity', 'always', 'infinity', 'a lifetime'];
+            let index = 0;
+            
+            setInterval(() => {
+                memoryCount.style.opacity = 0;
+                setTimeout(() => {
+                    memoryCount.textContent = words[index];
+                    memoryCount.style.opacity = 1;
+                    index = (index + 1) % words.length;
+                }, 500);
+            }, 3000);
+        });
+
+        // Option selection functionality
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const parent = this.closest('.options');
+                parent.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                this.classList.add('selected');
+                
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                const rect = this.getBoundingClientRect();
+                heart.style.position = 'fixed';
+                heart.style.left = (rect.left + rect.width/2) + 'px';
+                heart.style.top = (rect.top + rect.height/2) + 'px';
+                heart.style.fontSize = '22px';
+                heart.style.animationDuration = '1s';
+                heart.style.zIndex = '1000';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 1000);
+            });
+        });
+
+        // Save answers functionality
+        document.getElementById('saveBtn').addEventListener('click', function() {
+            const answers = {};
+            
+            document.querySelectorAll('.question').forEach(question => {
+                const questionText = question.querySelector('.question-text').textContent;
+                const selectedOption = question.querySelector('.option.selected');
+                const textAnswer = question.querySelector('.text-answer');
+                
+                if (selectedOption) {
+                    answers[questionText] = selectedOption.getAttribute('data-value');
+                } else if (textAnswer && textAnswer.value.trim() !== '') {
+                    answers[questionText] = textAnswer.value;
+                } else {
+                    answers[questionText] = 'Not answered';
+                }
+            });
+            
+            const batmanMessage = document.getElementById('batmanMessage').value;
+            if (batmanMessage.trim() !== '') {
+                answers['Message for Your Batman Kitty'] = batmanMessage;
+            }
+            
+            answers['savedAt'] = new Date().toISOString();
+            
+            localStorage.setItem('laibaBirthdayAnswers', JSON.stringify(answers));
+            displayAnswers(answers);
+            
+            const saveBtn = document.getElementById('saveBtn');
+            const originalText = saveBtn.innerHTML;
+            saveBtn.innerHTML = '<i class="fas fa-check"></i> Saved Forever! 💖';
+            saveBtn.style.backgroundColor = '#06d6a0';
+            
+            setTimeout(() => {
+                saveBtn.innerHTML = originalText;
+                saveBtn.style.backgroundColor = '';
+            }, 3000);
+            
+            createConfetti();
+            createHearts();
+            createBalloons();
+            
+            if (navigator.vibrate) {
+                navigator.vibrate([100, 50, 100]);
+            }
+            
+            setTimeout(() => {
+                alert('💖 Your beautiful answers have been saved forever! They will always be here whenever you want to revisit them. Thank you for making this birthday so special! 🎂');
+            }, 1000);
+        });
+
+        // Load saved answers
+        function loadSavedAnswers() {
+            const savedAnswers = localStorage.getItem('laibaBirthdayAnswers');
+            if (savedAnswers) {
+                const answers = JSON.parse(savedAnswers);
+                displayAnswers(answers);
+                
+                document.querySelectorAll('.question').forEach(question => {
+                    const questionText = question.querySelector('.question-text').textContent;
+                    if (answers[questionText] && answers[questionText] !== 'Not answered') {
+                        const selectedOption = question.querySelector('.option.selected');
+                        const textAnswer = question.querySelector('.text-answer');
+                        
+                        if (selectedOption) {
+                            question.querySelectorAll('.option').forEach(opt => {
+                                if (opt.getAttribute('data-value') === answers[questionText]) {
+                                    opt.classList.add('selected');
+                                }
+                            });
+                        } else if (textAnswer) {
+                            textAnswer.value = answers[questionText];
+                        }
+                    }
+                });
+                
+                if (answers['Message for Your Batman Kitty']) {
+                    document.getElementById('batmanMessage').value = answers['Message for Your Batman Kitty'];
+                }
+            }
+        }
+
+        // Display answers
+        function displayAnswers(answers) {
+            const answersBox = document.getElementById('answersBox');
+            answersBox.innerHTML = '';
+            
+            Object.keys(answers).forEach(question => {
+                if (question !== 'savedAt') {
+                    const answerDiv = document.createElement('div');
+                    answerDiv.className = 'answer-item';
+                    answerDiv.innerHTML = `
+                        <p><strong>${question}</strong></p>
+                        <p style="color: #ffd166; margin-top: 8px;">${answers[question]}</p>
+                        <hr style="border:none;height:2px;background:rgba(255,255,255,0.3);margin:15px 0;">
+                    `;
+                    answersBox.appendChild(answerDiv);
+                }
+            });
+            
+            if (Object.keys(answers).length > 1) {
+                const savedMessage = document.createElement('div');
+                savedMessage.style.textAlign = 'center';
+                savedMessage.style.marginTop = '20px';
+                savedMessage.style.padding = '15px';
+                savedMessage.style.background = 'rgba(6, 214, 160, 0.3)';
+                savedMessage.style.borderRadius = '15px';
+                savedMessage.style.border = '2px solid rgba(6, 214, 160, 0.5)';
+                savedMessage.innerHTML = '💫 Your precious answers are saved forever in my heart!';
+                answersBox.appendChild(savedMessage);
+            }
+        }
+        
+        // Enhanced mobile touch handling
+        document.addEventListener('touchstart', function() {}, {passive: true});
+        document.addEventListener('touchend', function() {}, {passive: true});
+    </script>
+</body>
+</html>
